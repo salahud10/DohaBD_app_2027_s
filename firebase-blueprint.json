@@ -1,0 +1,262 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile and financial goal targets for an authenticated expatriate user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Firebase Authentication user ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User full name or nickname."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Account email address."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "bn"],
+          "description": "UI language preference (English or Bangla)."
+        },
+        "loanTargetBdt": {
+          "type": "number",
+          "description": "Total loan repayment target in Bangladeshi Taka (BDT)."
+        },
+        "futurePlanTargetBdt": {
+          "type": "number",
+          "description": "Total future plan savings target in Bangladeshi Taka (BDT)."
+        },
+        "initialLoanRepaidBdt": {
+          "type": "number",
+          "description": "Baseline loan repaid before using the app (BDT)."
+        },
+        "initialFutureSavedBdt": {
+          "type": "number",
+          "description": "Baseline future plan savings before using the app (BDT)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "preferredLanguage",
+        "loanTargetBdt",
+        "futurePlanTargetBdt",
+        "initialLoanRepaidBdt",
+        "initialFutureSavedBdt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthlyCycle": {
+      "title": "MonthlyCycle",
+      "description": "Monthly QAR income, Qatar vs Bangladesh split, exchange rate, and transfer fee.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Owner user ID."
+        },
+        "monthKey": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}$",
+          "maxLength": 7,
+          "description": "Cycle month in YYYY-MM format."
+        },
+        "salaryQar": {
+          "type": "number",
+          "description": "Monthly base salary in QAR."
+        },
+        "overtimeBonusQar": {
+          "type": "number",
+          "description": "Monthly overtime and bonus in QAR."
+        },
+        "keptInQatarQar": {
+          "type": "number",
+          "description": "Portion of income kept in Qatar local wallet in QAR."
+        },
+        "sentToBdQar": {
+          "type": "number",
+          "description": "Portion of income allocated for Bangladesh remittance in QAR."
+        },
+        "exchangeRate": {
+          "type": "number",
+          "description": "QAR to BDT exchange rate."
+        },
+        "transferFeeQar": {
+          "type": "number",
+          "description": "Remittance transfer fee in QAR."
+        },
+        "feeMode": {
+          "type": "string",
+          "enum": ["from_sent", "from_qatar"],
+          "description": "Whether the transfer fee deducts from the sent QAR or from the Qatar wallet."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional notes on the monthly salary or exchange house."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "monthKey",
+        "salaryQar",
+        "overtimeBonusQar",
+        "keptInQatarQar",
+        "sentToBdQar",
+        "exchangeRate",
+        "transferFeeQar",
+        "feeMode",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Expense or allocation entry in either Qatar Local Wallet (QAR) or Bangladesh Personal Account (BDT).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Owner user ID."
+        },
+        "monthKey": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}$",
+          "maxLength": 7,
+          "description": "Month key in YYYY-MM format."
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "maxLength": 10,
+          "description": "Transaction date in YYYY-MM-DD format."
+        },
+        "wallet": {
+          "type": "string",
+          "enum": ["qatar", "bangladesh"],
+          "description": "Target wallet account."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["QAR", "BDT"],
+          "description": "Currency code matching wallet."
+        },
+        "branch": {
+          "type": "string",
+          "enum": ["qatar_local", "parents", "wife", "personal_bd"],
+          "description": "Expense branch."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "personal_expenses",
+            "mobile_hisab",
+            "qatar_official_visa",
+            "qatar_savings",
+            "family_expenses",
+            "medical",
+            "others",
+            "rent_utility",
+            "grocery",
+            "education",
+            "savings",
+            "loan",
+            "loan_repayment",
+            "charity",
+            "future_plan"
+          ],
+          "description": "Expense category within the selected branch."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Transaction amount in the wallet currency."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Detailed transaction note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "monthKey",
+        "date",
+        "wallet",
+        "currency",
+        "branch",
+        "category",
+        "amount",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profile and goal configuration."
+    },
+    "/users/{userId}/months/{monthId}": {
+      "schema": {
+        "$ref": "#/entities/MonthlyCycle"
+      },
+      "description": "Monthly income, QAR/BDT split, exchange rate, and fee per user."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": {
+        "$ref": "#/entities/Transaction"
+      },
+      "description": "Itemized Qatar (QAR) and Bangladesh (BDT) expense records per user."
+    }
+  }
+}

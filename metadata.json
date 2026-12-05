@@ -1,0 +1,6 @@
+{
+  "name": "DohaBD Hisab",
+  "description": "Personal finance, QAR-to-BDT remittance calculator, and monthly carry-forward ledger for Bangladeshi expatriates in Qatar. Created by Salauddin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
